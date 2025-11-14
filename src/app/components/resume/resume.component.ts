@@ -11,15 +11,30 @@ export class ResumeComponent {
   resume = {
     name: 'Shiwank Sharma',
     title: 'Full Stack Engineer',
-    phone_number: '8679140002',
+    phone_number: '+91-8679140002',
     email: 'sharmashivank845@gmail.com',
     address: 'Chandigarh, India',
     // description:"Software engineer highly proficient in solving business problems. Has extensive experience working with Node.js, Nest.js, Javascript, Typescript, Angular, React, Python, AWS, PostgreSQL, Mysql , Nosql , docker. Writes concise & maintainable code for complex problems. ",
-    description: `Software Engineer with 4+ years of experience in designing and building scalable, high-performance applications. Highly proficient in solving real-world business problems through clean and efficient code. Skilled in backend and frontend development using technologies like Node.js, NestJS, JavaScript, TypeScript, Angular, React, and Python. Experienced in working with cloud platforms like AWS and managing databases such as PostgreSQL, MySQL, and NoSQL systems. Well-versed in containerization and deployment using Docker. Known for writing concise, maintainable, and production-ready code to tackle complex technical challenges.`,
+    // description: `Software Engineer with 4+ years of experience in designing and building scalable, high-performance applications. Highly proficient in solving real-world business problems through clean and efficient code. Skilled in backend and frontend development using technologies like Node.js, NestJS, JavaScript, TypeScript, Angular, React, and Python. Experienced in working with cloud platforms like AWS and managing databases such as PostgreSQL, MySQL, and NoSQL systems. Well-versed in containerization and deployment using Docker. Known for writing concise, maintainable, and production-ready code to tackle complex technical challenges.`,
+    description: `Passionate Software Engineer with 5+ years of experience building scalable, high-performance applications. Expert in full-stack development using modern technologies like Node.js, Angular, React, Nestjs, Javascript, Typescript, Postgresql,Docker, AWS, Cloud deployment and database optimization. Strong in data structures, algorithms, and problem solving and debugging complex issues efficiently. Known for writing clean, production-ready code and quickly resolving complex technical challenges. Ready to drive innovation and deliver impactful solutions for your team.`,
     experience: [
       {
+        name: 'Freelance',
+        role: 'Fullstack Developer',
+        time_period: '2024 - Present',
+        contributions: [
+          'Set up and customized Bagisto Marketplace, including environment configuration, storefront optimization, and module integration, and handled full deployment to production servers.',
+          'Developed custom Bagisto plugins such as shipping modules, payment gateways, and automated AI-based content generation tools.',
+          'Implemented a marketplace escrow payment flow, including secure fund holding, staged releases, dispute handling, and integration with third-party payment providers to ensure safe buyer–seller transactions.',
+          'Built a Python-based Quiz Generation Tool that automatically creates YouTube/Instagram Shorts–ready quizzes based on topic/context input, formats the final content, and auto-uploads the generated videos directly to linked Instagram and YouTube accounts.',
+          'Developed an Instagram content scraper using Node.js & Angular, enabling content extraction, analytics visualization, and influencer performance tracking.',
+          'Design and implementation of critical components and system architecture.',
+          'Developed a Chrome extension for multi-timeframe stock analysis, integrating real-time market data, technical indicators, and automated pattern detection to provide quick insights directly inside the browser.',
+        ],
+      },
+      {
         name: 'Ergode',
-        role: 'Software Development Engineer (Fullstack)',
+        role: 'Senior Software Developer',
         time_period: '2022 - 2024',
         contributions: [
           'Contributed to building a SaaS product based on Amazon.',
@@ -73,7 +88,11 @@ export class ResumeComponent {
         ['Node.js', '4+ yrs'],
         ['Nest.js', '1 yr'],
         ['Postgresql/Mysql/Nosql'],
-        ['Python', '6 mos'],
+        ['Python', '1 yr'],
+        ['Golang', '6 mos'],
+        ['Laravel', '1 yr'],
+        ['PHP', '1 yr'],
+        ['Data Structures & Algorithms'],
         ['Git/Gitlab'],
         ['AWS'],
         ['Docker'],
@@ -131,6 +150,11 @@ export class ResumeComponent {
           'A console-based vintage Snake Game designed using C++ and data structures (array and linked list) with basic input and file handling features.',
       },
     ],
+    social: {
+      github: 'https://github.com/shivank4687',
+      linkedin:
+        'https://www.linkedin.com/in/software-developer-shivank-sharma-b29b35176',
+    },
   };
 
   personal_details = { phone: '8679140002' };

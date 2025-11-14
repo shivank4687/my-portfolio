@@ -11,6 +11,12 @@ export class ProjectInfoComponent implements OnInit {
   @Input() limited = false;
   projects = [
     {
+      name: 'Bagisto Marketplace Setup, Deployment & Custom Plugin Development',
+      role: 'Full Stack Developer',
+      skills:
+        'Bagisto, Laravel, Custom Plugins, Marketplace Architecture, Payment & Shipping Integrations, AWS S3, PWA, ElasticSearch, OTP/Auth Systems, AI Content Generation, Server Deployment, Performance & Security Optimization',
+    },
+    {
       name: 'Stock Analysis & Prediction (Independently Built)',
       role: 'Full Stack Developer',
       skills:
