@@ -1,18 +1,83 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global overrides — darker primary for WCAG contrast on buttons/links */
 
+:root {
+  --theme-color-primary: #2f7a5b;
+  --theme-color-primary-dark: #246348;
+  --bs-primary: #2f7a5b;
+  --bs-link-color: #246348;
+  --bs-link-hover-color: #1b4b37;
+}
 
-.icon-nestjs {
-    width: 30px;
-    height: 20px;
-    margin: 10px 0px 0px 23px;
-    background-image: url('/assets/images/nest.svg');
-    background-size: contain;
-    transform: scale(2.5);
-    transform-origin: center;
-    background-repeat: no-repeat;
-    /* overflow: hidden;
-    background-position: center; */
-    display: inline-block;
-    
-  }
+/* Theme template uses #54b689 extensively — override the critical surfaces */
+.header,
+.header .blog-name a,
+.header .bio,
+.nav-link {
+  /* keep existing layout; boost readable text on green via local overrides below */
+}
 
+.btn-primary,
+.theme-bg-primary {
+  background-color: #2f7a5b !important;
+  border-color: #2f7a5b !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #246348 !important;
+  border-color: #246348 !important;
+  color: #fff !important;
+}
+
+a.text-link,
+.theme-link,
+.resume-link {
+  color: #246348 !important;
+}
+
+a.text-link:hover,
+.theme-link:hover,
+.resume-link:hover {
+  color: #1b4b37 !important;
+}
+
+.header {
+  background: #2f7a5b !important;
+}
+
+.header .nav-link:focus-visible,
+.header a:focus-visible,
+.btn:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ffe08a;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 10000;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  color: #1b4b37;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.project-card {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+}
+
+.project-card .card-title {
+  color: #1f2933;
+}
+
+.app-icon.me-2 {
+  margin-right: 0.5rem;
+}
