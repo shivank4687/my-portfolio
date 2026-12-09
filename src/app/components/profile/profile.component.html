@@ -2,95 +2,77 @@
   <section class="about-me-section p-3 p-lg-5 theme-bg-light">
     <div class="container">
       <div class="profile-teaser row">
-
         <div class="col">
-          <h2 class="name font-weight-bold mb-1">Shiwank Sharma</h2>
-          <div class="tagline mb-3">Full Stack Engineer & Digital Problem Solver</div>
+          <h2 class="name font-weight-bold mb-1">{{ site.name }}</h2>
+          <div class="tagline mb-3">{{ site.tagline }}</div>
           <div class="bio mb-4">
-            <p>Hey there! 👋 I'm a passionate software engineer who turns complex ideas into seamless digital
-              experiences. I specialize in crafting both the beautiful interfaces users love and the robust systems that
-              power them behind the scenes.</p>
-            <p><strong>What I do:</strong>Build scalable web applications that don't just work—they perform, scale, and
-              delight users. From pixel-perfect frontends to lightning-fast backends, I handle the full spectrum of
-              modern web development.</p>
-            <p><strong>My superpower?</strong> Taking your ambitious project ideas and transforming them into reality
-              with clean, efficient code that stands the test of time.</p>
-            <!--I write about software development on
-                <a class="text-link" href="blog-home.html">my blog</a> -->
-            Want to know how I may help your project? Check out my project
-            <a class="text-link" routerLink="portfolio">portfolio</a> and
-            <a class="text-link" routerLink="resume">online resume</a>.
-          </div><!--//bio-->
-          <div class="mb-4">
-            <a class="btn btn-primary me-2 mb-3" routerLink="portfolio"><i
-                class="fas fa-arrow-alt-circle-right me-2"></i><span class="d-none d-md-inline">View</span>
-              Portfolio</a>
-            <a class="btn btn-secondary mb-3" routerLink="resume"><i class="fas fa-file-alt me-2"></i><span
-                class="d-none d-md-inline">View</span> Resume</a>
+            <p *ngFor="let paragraph of site.aboutIntro">{{ paragraph }}</p>
+            <p>
+              Want to see recent work?
+              <a class="text-link" routerLink="/portfolio">Portfolio</a>
+              and
+              <a class="text-link" routerLink="/resume">online resume</a>.
+            </p>
           </div>
-        </div><!--//col-->
-
-        <!-- <div class="col-md-5 col-lg-5">
-              <img class="profile-image img-fluid mb-3 mb-lg-0 me-md-0" src="assets/images/profile-lg.jpg" alt="">
-          </div> -->
+          <div class="mb-4">
+            <a class="btn btn-primary me-2 mb-3" routerLink="/portfolio">
+              <app-icon name="arrowRight" [size]="16"></app-icon>
+              <span class="d-none d-md-inline ms-1">View</span> Portfolio
+            </a>
+            <a class="btn btn-secondary mb-3" routerLink="/resume">
+              <app-icon name="resume" [size]="16"></app-icon>
+              <span class="d-none d-md-inline ms-1">View</span> Resume
+            </a>
+          </div>
+        </div>
       </div>
     </div>
-  </section><!--//about-me-section-->
+  </section>
 
   <section class="overview-section p-3 p-lg-5">
     <div class="container">
       <h2 class="section-title font-weight-bold mb-3">What I do</h2>
       <div class="section-intro mb-5">
+        <p>{{ site.aboutWhatIDo }}</p>
         <p>
-          With 5+ years of hands-on experience crafting digital solutions, I've built my expertise across the full
-          technology stack. I don't just write code—I architect systems that scale, perform, and solve real business
-          challenges.
-        </p>
-        <p>
-          Ready to dive deeper into my journey? Explore my <a class="text-link" routerLink="resume">online resume</a>
+          Dive deeper in the
+          <a class="text-link" routerLink="/resume">online resume</a>
           and
-          <a class="text-link" routerLink="portfolio">project portfolio</a>. to see these skills in action.
+          <a class="text-link" routerLink="/portfolio">project portfolio</a>
+          to see these skills in context.
         </p>
-
       </div>
       <div class="row">
         <div class="item col-6 col-lg-3" *ngFor="let skill of skills">
           <div class="item-inner">
-            <div class="item-icon"><i class="me-2" *ngFor="let icon of skill.icons" [class.fa-brands]="icon[0]=='f'"
-                [class]="icon"></i></div>
-            <h3 class="item-title">{{skill.name}}</h3>
-            <div class="item-desc">{{skill.description}}</div>
+            <div class="item-icon">
+              <app-icon
+                *ngFor="let icon of skill.icons"
+                [name]="icon"
+                className="skill"
+                [size]="22"
+              ></app-icon>
+            </div>
+            <h3 class="item-title">{{ skill.name }}</h3>
+            <div class="item-desc">{{ skill.description }}</div>
           </div>
         </div>
       </div>
-      <!-- <div class="text-center py-3"><a href="services.html" class="btn btn-primary"><i class="fas fa-arrow-alt-circle-right me-2"></i>Services &amp; Pricing </a></div> -->
-    </div><!--//container-->
+    </div>
   </section>
 
-  <!-- <div class="container"><hr></div> -->
-
-
-
-  <div class="container">
-    <hr>
-  </div>
+  <div class="container"><hr /></div>
 
   <section class="featured-section p-3 p-lg-5">
     <div class="container">
-      <h2 class="section-title font-weight-bold mb-5">Featured Projects</h2>
-      <app-project-info [limited]="true"></app-project-info>
-      <div class="text-center py-3"><a routerLink="portfolio" class="btn btn-primary"><i
-            class="fas fa-arrow-alt-circle-right me-2"></i>View Portfolio</a></div>
-
-    </div><!--//container-->
-  </section><!--//featured-section-->
-
-  <div class="container">
-    <hr>
-  </div>
-
-
-
-
-
+      <h2 class="section-title font-weight-bold mb-5">Featured projects</h2>
+      <app-project-info [projects]="featured"></app-project-info>
+      <div class="text-center py-3">
+        <a routerLink="/portfolio" class="btn btn-primary">
+          <app-icon name="arrowRight" [size]="16"></app-icon>
+          <span class="ms-1">View portfolio</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </div>
