@@ -1,0 +1,10 @@
+# Override leftover Angular UI settings on the Netlify site.
+# UI currently builds with an Angular command and publishes dist/my-portfolio/browser.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

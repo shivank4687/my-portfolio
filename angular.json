@@ -1,0 +1,5 @@
+{
+  "$comment": "Stub so the Netlify UI-installed @netlify/angular-runtime plugin can locate a project root. This app is Vite + React; the plugin skips itself when @angular/core is not installed.",
+  "version": 1,
+  "projects": {}
+}
