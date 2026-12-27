@@ -30,28 +30,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build for GitHub Pages
-        run: npm run build -- --configuration=production --base-href=/my-portfolio/
+      - name: Build
+        run: npm run build
 
       - name: Prepare Pages artifact
         run: |
           set -euo pipefail
-          DEST="dist/my-portfolio/browser"
-          if [ ! -d "$DEST" ]; then
-            DEST="dist/my-portfolio"
-          fi
-          cp "$DEST/index.html" "$DEST/404.html"
-          touch "$DEST/.nojekyll"
-          # Normalize to a single artifact path for the upload step
-          mkdir -p dist/pages-artifact
-          cp -a "$DEST"/. dist/pages-artifact/
-          echo "Prepared dist/pages-artifact"
-          ls -la dist/pages-artifact | head
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/pages-artifact
+          path: dist
 
   deploy:
     needs: build
